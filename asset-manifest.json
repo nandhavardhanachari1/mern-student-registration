@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/mern-student-registration/static/css/main.913c9c9d.css",
+    "main.js": "/mern-student-registration/static/js/main.0a965b6e.js",
+    "static/js/488.ef09a886.chunk.js": "/mern-student-registration/static/js/488.ef09a886.chunk.js",
+    "index.html": "/mern-student-registration/index.html",
+    "main.913c9c9d.css.map": "/mern-student-registration/static/css/main.913c9c9d.css.map",
+    "main.0a965b6e.js.map": "/mern-student-registration/static/js/main.0a965b6e.js.map",
+    "488.ef09a886.chunk.js.map": "/mern-student-registration/static/js/488.ef09a886.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.913c9c9d.css",
+    "static/js/main.0a965b6e.js"
+  ]
+}
