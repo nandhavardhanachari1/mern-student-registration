@@ -7,38 +7,35 @@ function App() {
     name: "",
     email: "",
     age: "",
-    course: ""
+    course: "",
   });
 
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+
     try {
       await axios.post("http://localhost:5000/api/students", formData);
-      alert("Student Registered Successfully 🎉");
-      setFormData({
-        name: "",
-        email: "",
-        age: "",
-        course: ""
-      });
-    } catch (error) {
-      alert("Error saving student");
+      alert("✅ Student saved successfully!");
+      setFormData({ name: "", email: "", age: "", course: "" });
+    } catch (err) {
+      alert("❌ Error saving student. Try again.");
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="container">
       <div className="card">
-        <h2>Student Registration</h2>
-        <p className="subtitle">Enter student details below</p>
-
+        <h1>Student Registration</h1>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
@@ -48,7 +45,6 @@ function App() {
             onChange={handleChange}
             required
           />
-
           <input
             type="email"
             name="email"
@@ -57,7 +53,6 @@ function App() {
             onChange={handleChange}
             required
           />
-
           <input
             type="number"
             name="age"
@@ -66,7 +61,6 @@ function App() {
             onChange={handleChange}
             required
           />
-
           <input
             type="text"
             name="course"
@@ -75,8 +69,9 @@ function App() {
             onChange={handleChange}
             required
           />
-
-          <button type="submit">Register Student</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Saving..." : "Register"}
+          </button>
         </form>
       </div>
     </div>
