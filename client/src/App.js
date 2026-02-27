@@ -1,79 +1,80 @@
 import React, { useState } from "react";
 import axios from "axios";
-import "./App.css";
+import "./App.css"; // optional for styling
 
 function App() {
-  const [formData, setFormData] = useState({
+  const [student, setStudent] = useState({
     name: "",
     email: "",
     age: "",
     course: "",
   });
 
-  const [loading, setLoading] = useState(false);
+  const [alert, setAlert] = useState({ message: "", type: "" });
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setStudent({ ...student, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-
     try {
-      await axios.post("http://localhost:5000/api/students", formData);
-      alert("✅ Student saved successfully!");
-      setFormData({ name: "", email: "", age: "", course: "" });
+      const res = await axios.post("http://localhost:5000/api/students", student);
+      setAlert({ message: res.data.message, type: "success" });
+      setStudent({ name: "", email: "", age: "", course: "" }); // clear form
     } catch (err) {
-      alert("❌ Error saving student. Try again.");
-      console.error(err);
-    } finally {
-      setLoading(false);
+      setAlert({ message: err.response?.data?.error || "Error saving student", type: "error" });
     }
+
+    // remove alert after 3 seconds
+    setTimeout(() => setAlert({ message: "", type: "" }), 3000);
   };
 
   return (
     <div className="container">
-      <div className="card">
-        <h1>Student Registration</h1>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Full Name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="number"
-            name="age"
-            placeholder="Age"
-            value={formData.age}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="text"
-            name="course"
-            placeholder="Course"
-            value={formData.course}
-            onChange={handleChange}
-            required
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? "Saving..." : "Register"}
-          </button>
-        </form>
-      </div>
+      <h1>Student Registration</h1>
+
+      {alert.message && (
+        <div className={`alert ${alert.type}`}>
+          {alert.message}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="name"
+          value={student.name}
+          placeholder="Name"
+          onChange={handleChange}
+          required
+        />
+        <input
+          type="email"
+          name="email"
+          value={student.email}
+          placeholder="Email"
+          onChange={handleChange}
+          required
+        />
+        <input
+          type="number"
+          name="age"
+          value={student.age}
+          placeholder="Age"
+          onChange={handleChange}
+          required
+        />
+        <input
+          type="text"
+          name="course"
+          value={student.course}
+          placeholder="Course"
+          onChange={handleChange}
+          required
+        />
+        <button type="submit">Register</button>
+      </form>
     </div>
   );
 }
